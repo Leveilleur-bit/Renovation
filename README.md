@@ -18,3 +18,11 @@ Appli web (PWA) pour collecter idées, photos et liens (Instagram, TikTok, Pinte
 
 ## Mise à jour
 Après modification de `index.html`, incrémenter `CACHE` dans `sw.js`.
+
+## Format des données (`Renovation-donnees/data.json`)
+Fusion par élément : la version au `updatedAt` (ms) le plus récent gagne. Toute modification doit augmenter `updatedAt`. Une suppression = `{id, deleted:true, updatedAt}`.
+
+- `rooms[]` : `id, name, order, updatedAt, deleted?`
+- `ideas[]` : `id, title, note, room (id de pièce), status (idee|etudier|valide|encours|fait|abandon), priority (1|2|3), links[], photos[{id,w,h}], by, createdAt, updatedAt`
+- `posts[]` : `id, title, platform (instagram|tiktok|pinterest|youtube|autre), format, status (aidee|atourner|amonter|programme|publie), date (AAAA-MM-JJ), caption, ideaIds[], photos[{id,w,h}], url, stats{vues,likes,comms,partages,enreg,abos}, by, createdAt, updatedAt`
+- Photos : `photos/<id>.jpg`
