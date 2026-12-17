@@ -1,0 +1,20 @@
+# Rénovation — carnet d'idées
+
+Appli web (PWA) pour collecter idées, photos et liens (Instagram, TikTok, Pinterest…) pour la rénovation de la maison, rangés par pièce, statut et priorité.
+
+- Appli : ce dépôt, publié avec GitHub Pages → https://leveilleur-bit.github.io/Renovation/
+- Données : dépôt privé `Renovation-donnees` (`data.json` + dossier `photos/`)
+
+## Mise en route
+1. Rendre ce dépôt public (Settings → General → Danger Zone → Change visibility) — GitHub Pages gratuit l'exige. Les données restent dans le dépôt privé.
+2. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
+3. Créer un token « fine-grained » limité à `Renovation-donnees`, permission **Contents : Read and write**.
+4. Ouvrir l'appli sur chaque téléphone, Réglages → prénom + token.
+5. Installer : Android (Chrome) menu ⋮ → Ajouter à l'écran d'accueil ; iPhone (Safari) Partager → Sur l'écran d'accueil.
+
+## Ajouter depuis Instagram / TikTok / Pinterest
+- Android : une fois l'appli installée, elle apparaît dans le menu Partager.
+- iPhone : « Copier le lien » puis le coller dans une nouvelle idée.
+
+## Mise à jour
+Après modification de `index.html`, incrémenter `CACHE` dans `sw.js`.
