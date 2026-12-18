@@ -176,6 +176,40 @@ textarea.in{min-height:90px;resize:vertical;line-height:1.4;}
 .strip .si{position:relative;flex-shrink:0;scroll-snap-align:center;}
 .strip .si .vph{height:230px;width:170px;border-radius:6px;}
 #viewer video{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;background:#000;}
+.tools .seg{margin-bottom:8px;}
+.tools .seg button{flex:1;padding:8px 4px;}
+.tools .search{width:100%;}
+.thumb button.stg{top:auto;bottom:0;left:0;right:0;width:auto;height:20px;border-radius:0;font-family:var(--fm);font-size:10px;line-height:20px;background:rgba(43,37,33,.78);letter-spacing:.04em;}
+.thumb button.stg.on{background:var(--terra);}
+.sbadge{position:absolute;top:6px;left:6px;font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:2px 6px;border-radius:3px;pointer-events:none;}
+.sbadge.avant{background:var(--blue);}.sbadge.apres{background:var(--sage);}.sbadge.pendant{background:var(--ochre);}
+.money{font-family:var(--fm);font-size:11px;color:var(--ink);}
+.btable{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;}
+.btable th{font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:right;padding:6px 4px;border-bottom:1.5px solid var(--ink);}
+.btable th:first-child,.btable td:first-child{text-align:left;}
+.btable td{padding:10px 4px 4px;text-align:right;font-variant-numeric:tabular-nums;}
+.btable tr.bar td{padding:0 4px 10px;border-bottom:1px solid var(--line);}
+.btable tr.tot td{font-weight:700;font-family:var(--fd);font-size:17px;border-top:2px solid var(--ink);padding-top:12px;}
+.over{color:var(--terra);}
+.pbar{height:6px;background:#e6dccd;border-radius:9px;overflow:hidden;}
+.pbar i{display:block;height:100%;background:var(--sage);border-radius:9px;}
+.pbar i.over{background:var(--terra);}
+.srow{margin:10px 0 4px;}
+.srow h4{margin:0 0 6px;font-family:var(--fm);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;}
+.srow .strip img{height:150px;}
+.jmonth{font-family:var(--fd);font-weight:700;font-size:22px;margin:24px 0 4px;text-transform:capitalize;}
+.jcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:4px;padding:12px 12px 10px;margin:10px 0;cursor:pointer;animation:rise .3s both;}
+.jcard .jd{font-family:var(--fm);font-size:11px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.jcard .jt{margin-top:6px;white-space:pre-wrap;line-height:1.45;}
+.jcard .strip{margin:8px -12px 0;padding:0 12px;}
+.jcard .strip img{height:120px;}
+.bilan{background:var(--ink);color:var(--paper);border-radius:8px;padding:14px 16px;margin-top:16px;}
+.bilan small{font-family:var(--fm);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre);}
+.bilan h4{margin:4px 0 8px;font-family:var(--fd);font-size:20px;}
+.bilan summary{cursor:pointer;list-style:none;}
+.bilan summary::-webkit-details-marker{display:none;}
+.bilan .bt{white-space:pre-wrap;line-height:1.5;font-size:14px;margin-top:8px;}
+.bilan .more{font-family:var(--fm);font-size:11px;color:var(--ochre);}
 #toast{position:fixed;z-index:80;left:50%;bottom:calc(92px + var(--sab));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--paper);
   padding:10px 16px;border-radius:10px;font-size:14px;transition:.2s;pointer-events:none;max-width:90vw;}
 #toast.on{opacity:1;transform:translateX(-50%);}
@@ -190,25 +224,26 @@ textarea.in{min-height:90px;resize:vertical;line-height:1.4;}
   <div class="stats" id="stats"></div>
   <nav class="tabs" id="tabs">
     <button data-t="ideas" onclick="setTab('ideas')">Idées<i id="nIdeas"></i></button>
-    <button data-t="posts" onclick="setTab('posts')">Publications<i id="nPosts"></i></button>
+    <button data-t="journal" onclick="setTab('journal')">Journal<i id="nJournal"></i></button>
+    <button data-t="posts" onclick="setTab('posts')">Posts<i id="nPosts"></i></button>
     <button data-t="follows" onclick="setTab('follows')">Comptes<i id="nFollows"></i></button>
   </nav>
   <div class="ruler" style="margin-top:0"></div>
   <div id="banner"></div>
   <div class="tools">
-    <div class="row">
-      <div class="seg" id="seg">
-        <button data-v="room" onclick="setView('room')">Pièces</button>
-        <button data-v="status" onclick="setView('status')">Statut</button>
-      </div>
-      <input class="search" id="q" type="search" placeholder="Chercher…" oninput="ui.q=this.value;renderList()">
+    <div class="seg" id="seg">
+      <button data-v="room" onclick="setView('room')">Pièces</button>
+      <button data-v="status" onclick="setView('status')">Statut</button>
+      <button data-v="budget" onclick="setView('budget')">Budget</button>
+      <button data-v="photos" onclick="setView('photos')">Avant/après</button>
     </div>
+    <input class="search" id="q" type="search" placeholder="Chercher…" oninput="ui.q=this.value;renderList()">
     <div class="chips" id="chips"></div>
   </div>
   <main id="list"></main>
 </div>
 
-<button id="fab" onclick="ui.tab==='posts'?openPostEditor():ui.tab==='follows'?openFollowEditor():openEditor()"><b>+</b><span id="fabTxt">Idée</span></button>
+<button id="fab" onclick="ui.tab==='posts'?openPostEditor():ui.tab==='follows'?openFollowEditor():ui.tab==='journal'?openJournalEditor():openEditor()"><b>+</b><span id="fabTxt">Idée</span></button>
 
 <div class="scrim" id="scrim" onclick="closeSheets()"></div>
 <section class="sheet" id="sheetEdit"></section>
@@ -252,21 +287,25 @@ function findIn(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return
 function stOf(id){return findIn(STATUSES,id);}
 function pstOf(id){return findIn(PSTATUS,id);}
 function platOf(id){return findIn(PLATFORMS,id);}
+var STAGES=[['avant','Avant'],['pendant','Pendant'],['apres','Après']];
+function stageLabel(k){for(var i=0;i<STAGES.length;i++)if(STAGES[i][0]===k)return STAGES[i][1];return'';}
+function fmtE(n){return Math.round(+n||0).toLocaleString('fr-FR')+' €';}
+function num(v){v=String(v==null?'':v).replace(/\s/g,'').replace(',','.');return v===''||isNaN(+v)?null:+v;}
 function fmtN(n){n=+n||0;return n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'k':String(n);}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function fmtD(s){if(!s)return'';var d=new Date(s+'T12:00');return isNaN(d)?s:d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});}
 
 /* ---------- État ---------- */
-function emptyData(){return{version:1,rooms:DEFAULT_ROOMS.map(function(n,i){return{id:slug(n),name:n,order:i,updatedAt:0};}),ideas:[],posts:[],follows:[]};}
+function emptyData(){return{version:1,rooms:DEFAULT_ROOMS.map(function(n,i){return{id:slug(n),name:n,order:i,updatedAt:0};}),ideas:[],posts:[],follows:[],journal:[],bilans:[]};}
 function loadJSON(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 var data=loadJSON(LS_DATA,null)||emptyData();
 var cfg=loadJSON(LS_CFG,{});
-data.posts=data.posts||[];data.follows=data.follows||[];
-var ui=Object.assign({tab:'ideas',view:'room',fSt:'actives',fRoom:'all',fPlat:'all',fAcc:'all',q:''},loadJSON(LS_UI,{}));ui.q='';
+data.posts=data.posts||[];data.follows=data.follows||[];data.journal=data.journal||[];data.bilans=data.bilans||[];
+var ui=Object.assign({tab:'ideas',view:'room',fSt:'actives',fRoom:'all',fPlat:'all',fAcc:'all',fJ:'all',q:''},loadJSON(LS_UI,{}));ui.q='';
 var pending=loadJSON(LS_PEND,[]).map(function(p){return p.indexOf('/')===-1?'photos/'+p+'.jpg':p;});
 function saveData(){localStorage.setItem(LS_DATA,JSON.stringify(data));}
 function saveCfg(){localStorage.setItem(LS_CFG,JSON.stringify(cfg));}
-function saveUi(){localStorage.setItem(LS_UI,JSON.stringify({tab:ui.tab,view:ui.view,fSt:ui.fSt,fRoom:ui.fRoom,fPlat:ui.fPlat,fAcc:ui.fAcc}));}
+function saveUi(){localStorage.setItem(LS_UI,JSON.stringify({tab:ui.tab,view:ui.view,fSt:ui.fSt,fRoom:ui.fRoom,fPlat:ui.fPlat,fAcc:ui.fAcc,fJ:ui.fJ}));}
 function posts(){return data.posts.filter(function(x){return!x.deleted;});}
 function getPost(id){for(var i=0;i<data.posts.length;i++)if(data.posts[i].id===id)return data.posts[i];return null;}
 function postsOfIdea(id){return posts().filter(function(p){return(p.ideaIds||[]).indexOf(id)!==-1;});}
@@ -379,7 +418,7 @@ async function uploadPending(){
 }
 function merge(a,b){
   var out={version:1};
-  ['rooms','ideas','posts','follows'].forEach(function(k){
+  ['rooms','ideas','posts','follows','journal','bilans'].forEach(function(k){
     var m={};
     ((a&&a[k])||[]).forEach(function(x){m[x.id]=x;});
     ((b&&b[k])||[]).forEach(function(x){if(!m[x.id]||(x.updatedAt||0)>=(m[x.id].updatedAt||0))m[x.id]=x;});
@@ -422,12 +461,17 @@ function setTab(t){ui.tab=t;saveUi();render();window.scrollTo(0,0);}
 function render(){
   var all=ideas(),enc=all.filter(function(x){return x.status==='encours';}).length,fait=all.filter(function(x){return x.status==='fait';}).length;
   var ps=posts(),pub=ps.filter(function(p){return p.status==='publie';}),vues=pub.reduce(function(s,p){return s+(+((p.stats||{}).vues)||0);},0);
-  var fl=follows();
+  var fl=follows(),jr=journal();
+  $('nJournal').textContent=jr.length;
   $('nIdeas').textContent=all.length;$('nPosts').textContent=ps.length;$('nFollows').textContent=fl.length;
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===ui.tab);});
-  $('fabTxt').textContent=ui.tab==='posts'?'Post':ui.tab==='follows'?'Compte':'Idée';
+  $('fabTxt').textContent=ui.tab==='posts'?'Post':ui.tab==='follows'?'Compte':ui.tab==='journal'?'Journal':'Idée';
   $('seg').style.display=ui.tab==='ideas'?'':'none';
-  $('stats').textContent=ui.tab==='follows'
+  var special=ui.tab==='ideas'&&(ui.view==='budget'||ui.view==='photos');
+  $('q').style.display=special?'none':'';$('chips').style.display=special?'none':'';
+  $('stats').textContent=ui.tab==='journal'
+    ?jr.length+' entrée'+(jr.length>1?'s':'')+(jr.length?' · dernière : '+daysAgo(jr.map(function(e){return e.date;}).sort().pop()).replace(/^vu /,''):'')
+    :ui.tab==='follows'
     ?fl.length+' compte'+(fl.length>1?'s':'')+' suivi'+(fl.length>1?'s':'')+' · '+fl.filter(function(a){return a.fav;}).length+' favori(s)'
     :ui.tab==='posts'
     ?ps.length+' post'+(ps.length>1?'s':'')+' · '+pub.length+' publié'+(pub.length>1?'s':'')+' · '+fmtN(vues)+' vues'
@@ -439,7 +483,11 @@ function render(){
 function chip(on,label,count,act){return'<button class="chip'+(on?' on':'')+'" onclick="'+act+'">'+esc(label)+(count!=null?'<i>'+count+'</i>':'')+'</button>';}
 function renderChips(){
   var all=ideas(),h='';
-  if(ui.tab==='follows'){
+  if(ui.tab==='journal'){
+    var jr=journal();
+    h+=chip(ui.fJ==='all','Toutes les pièces',jr.length,"ui.fJ='all';saveUi();render()");
+    rooms().forEach(function(r){var c=jr.filter(function(x){return x.room===r.id;}).length;if(c||ui.fJ===r.id)h+=chip(ui.fJ===r.id,r.name,c,"ui.fJ='"+r.id+"';saveUi();render()");});
+  }else if(ui.tab==='follows'){
     var fl=follows();
     h+=chip(ui.fAcc==='all','Tous',fl.length,"ui.fAcc='all';saveUi();render()");
     h+=chip(ui.fAcc==='fav','★ Favoris',fl.filter(function(a){return a.fav;}).length,"ui.fAcc='fav';saveUi();render()");
@@ -468,6 +516,9 @@ function sortIdeas(a,b){return(a.priority||2)-(b.priority||2)||(b.updatedAt||0)-
 function renderList(){
   if(ui.tab==='posts')return renderPosts();
   if(ui.tab==='follows')return renderFollows();
+  if(ui.tab==='journal')return renderJournal();
+  if(ui.view==='budget')return renderBudget();
+  if(ui.view==='photos')return renderStages();
   var list=ideas().filter(matches),groups=[];
   if(ui.view==='room'){
     list=list.filter(function(x){return ui.fSt==='toutes'?true:ui.fSt==='actives'?isActive(x):x.status===ui.fSt;});
@@ -484,7 +535,8 @@ function renderList(){
     return;
   }
   $('list').innerHTML=groups.map(function(g,gi){
-    return'<section class="group" style="animation-delay:'+(gi*40)+'ms"><div class="gh"><h2>'+esc(g.name)+'</h2><span>'+g.items.length+'</span></div><div class="ruler" style="margin:6px 0 16px"></div><div class="grid">'
+    var gb=g.items.reduce(function(t,x){return t+(x.status==='abandon'?0:(+x.budget||0));},0);
+    return'<section class="group" style="animation-delay:'+(gi*40)+'ms"><div class="gh"><h2>'+esc(g.name)+'</h2><span>'+g.items.length+(gb?' · '+fmtE(gb):'')+'</span></div><div class="ruler" style="margin:6px 0 16px"></div><div class="grid">'
       +g.items.sort(sortIdeas).map(cardHtml).join('')+'</div></section>';
   }).join('');
   hydrate($('list'));
@@ -498,6 +550,7 @@ function cardHtml(x){
     +'<div class="cb"><div class="ct">'+esc(x.title||'Sans titre')+'</div>'
     +(x.note?'<div class="cn">'+esc(x.note)+'</div>':'')
     +'<div class="meta"><span class="pri p'+(x.priority||2)+'">P'+(x.priority||2)+'</span>'+tag
+    +(x.budget||x.cost?'<span class="money">'+(x.cost?fmtE(x.cost)+(x.budget?' / '+fmtE(x.budget):''):'≈ '+fmtE(x.budget))+'</span>':'')
     +Object.keys(srcs).slice(0,2).map(function(k){return'<span class="src">'+esc(k)+'</span>';}).join('')
     +(p.length>1?'<span class="ico">▣ '+p.length+'</span>':'')+(p.some(function(m){return m.type==='video';})?'<span class="ico">▶ vidéo</span>':'')+'</div></div></article>';
 }
@@ -530,13 +583,16 @@ function renderEditor(){
     +'<label class="l">Pièce</label><select class="in" id="eRoom" onchange="if(this.value===\'__new\')newRoomFromEditor()">'+rs+'</select>'
     +'<label class="l">Statut</label><div class="opts" id="eSt">'+STATUSES.map(function(s){return'<button class="opt'+(d.status===s.id?' on':'')+'" style="'+(d.status===s.id?'background:'+s.col:'')+'" onclick="draft.status=\''+s.id+'\';syncDraft();renderEditor()">'+s.label+'</button>';}).join('')+'</div>'
     +'<label class="l">Priorité</label><div class="opts">'+PRIOS.map(function(p){var on=d.priority===p.id;return'<button class="opt'+(on?' on':'')+'" style="'+(on?'background:'+(p.id===1?'var(--terra)':p.id===2?'var(--ochre)':'var(--muted)'):'')+'" onclick="draft.priority='+p.id+';syncDraft();renderEditor()">P'+p.id+' · '+p.label+'</button>';}).join('')+'</div>'
-    +'<label class="l">Notes</label><textarea class="in" id="eNote" placeholder="Matériaux, dimensions, budget, artisan…">'+esc(d.note)+'</textarea>'
+    +'<div class="row" style="gap:10px"><div style="flex:1"><label class="l">Budget prévu (€)</label><input class="in" id="eBud" inputmode="decimal" value="'+esc(d.budget!=null?d.budget:'')+'" placeholder="0"></div>'
+    +'<div style="flex:1"><label class="l">Dépensé (€)</label><input class="in" id="eCost" inputmode="decimal" value="'+esc(d.cost!=null?d.cost:'')+'" placeholder="0"></div></div>'
+    +'<label class="l">Notes</label><textarea class="in" id="eNote" placeholder="Matériaux, dimensions, artisan…">'+esc(d.note)+'</textarea>'
     +'<div class="actions"><button class="btn" onclick="closeSheets()">Annuler</button><button class="btn main" onclick="saveDraft()">Enregistrer</button></div>';
   renderDraftMedia();
 }
-function syncDraft(){if(!$('eTitle'))return;draft.title=$('eTitle').value;draft.note=$('eNote').value;var r=$('eRoom').value;if(r!=='__new')draft.room=r;}
+function syncDraft(){if(!$('eTitle'))return;draft.title=$('eTitle').value;draft.note=$('eNote').value;
+  var bu=num($('eBud').value),co=num($('eCost').value);if(bu==null)delete draft.budget;else draft.budget=bu;if(co==null)delete draft.cost;else draft.cost=co;var r=$('eRoom').value;if(r!=='__new')draft.room=r;}
 function renderDraftMedia(){
-  $('eThumbs').innerHTML=draft.photos.map(function(p,i){return'<div class="thumb">'+imgTag(p)+'<button onclick="rmPhoto('+i+')">✕</button></div>';}).join('')
+  $('eThumbs').innerHTML=draft.photos.map(function(p,i){return'<div class="thumb">'+imgTag(p)+'<button onclick="rmPhoto('+i+')">✕</button><button class="stg'+(p.stage?' on':'')+'" onclick="cycleStage('+i+')">'+(p.stage?stageLabel(p.stage):'étape ?')+'</button></div>';}).join('')
     +'<button class="addph" onclick="$(\'fileIn\').click()"><b>+</b>photo<br>vidéo</button>';
   if($('eLinks'))$('eLinks').innerHTML=draft.links.map(function(u,i){return'<div class="lk"><span class="src">'+esc(source(u))+'</span><span class="u">'+esc(u)+'</span><button onclick="draft.links.splice('+i+',1);renderDraftMedia()">✕</button></div>';}).join('');
   hydrate($('eThumbs'));
@@ -559,14 +615,17 @@ async function addPhotos(files){
         await idbPut(pid,f);draftNew.push('videos/'+pid+'.'+ext);
         var item={id:pid,type:'video',ext:ext,size:f.size},pp=await videoPoster(f);
         if(pp){await idbPut(pid+'p',pp.blob);item.poster=pid+'p';item.w=pp.w;item.h=pp.h;draftNew.push('photos/'+pid+'p.jpg');}
+        if(draft._type==='journal')item.stage='pendant';
         draft.photos.push(item);renderDraftMedia();
       }else{
-        var r=await resize(f);await idbPut(pid,r.blob);draft.photos.push({id:pid,w:r.w,h:r.h});draftNew.push('photos/'+pid+'.jpg');renderDraftMedia();
+        var r=await resize(f);await idbPut(pid,r.blob);var it={id:pid,w:r.w,h:r.h};if(draft._type==='journal')it.stage='pendant';draft.photos.push(it);draftNew.push('photos/'+pid+'.jpg');renderDraftMedia();
       }
     }
     catch(e){toast('Photo non ajoutée : '+e.message);}
   }
 }
+function cycleStage(i){var p=draft.photos[i],k=['','avant','pendant','apres'],n=(k.indexOf(p.stage||'')+1)%4;if(k[n])p.stage=k[n];else delete p.stage;
+  if(draft._type==='post')syncPostDraft();else if(draft._type==='journal')syncJournalDraft();else if(draft._type!=='follow')syncDraft();renderDraftMedia();}
 function rmPhoto(i){var p=draft.photos.splice(i,1)[0];if(!p)return;
   draftNew=draftNew.filter(function(path){var k=keyOf(path);if(k===p.id||k===p.poster){idbDel(k);return false;}return true;});renderDraftMedia();}
 function cancelDraft(){draftNew.forEach(function(path){idbDel(keyOf(path));});draft=null;draftNew=[];}
@@ -583,6 +642,7 @@ function addRoom(n){
 function saveDraft(){
   if(draft._type==='post')return savePostDraft();
   if(draft._type==='follow')return saveFollowDraft();
+  if(draft._type==='journal')return saveJournalDraft();
   syncDraft();var v=$('eLink').value.trim();if(v)addLink();
   var d=draft;d.title=d.title.trim();d.note=d.note.trim();
   if(!d.title&&!d.note&&!d.links.length&&!d.photos.length){toast('Ajoute au moins un titre, une photo ou un lien');return;}
@@ -608,6 +668,7 @@ function renderView(){
     +'<label class="l">Statut</label><div class="opts">'+STATUSES.map(function(s){var on=(x.status||'idee')===s.id;return'<button class="opt'+(on?' on':'')+'" style="'+(on?'background:'+s.col:'')+'" onclick="quickSet(\'status\',\''+s.id+'\')">'+s.label+'</button>';}).join('')+'</div>'
     +'<label class="l">Priorité</label><div class="opts">'+PRIOS.map(function(pr){var on=(x.priority||2)===pr.id;return'<button class="opt'+(on?' on':'')+'" style="'+(on?'background:'+(pr.id===1?'var(--terra)':pr.id===2?'var(--ochre)':'var(--muted)'):'')+'" onclick="quickSet(\'priority\','+pr.id+')">P'+pr.id+' · '+pr.label+'</button>';}).join('')+'</div>'
     +(l.length?'<label class="l">Liens</label><div class="links">'+l.map(function(u){return'<a class="golink" href="'+esc(u)+'" target="_blank" rel="noopener"><span class="src">'+esc(source(u))+'</span><span class="u">'+esc(u)+'</span>↗</a>';}).join('')+'</div>':'')
+    +(x.budget!=null||x.cost!=null?'<label class="l">Budget</label><div class="dnote">'+(x.budget!=null?'Prévu : <b>'+fmtE(x.budget)+'</b>':'')+(x.budget!=null&&x.cost!=null?' · ':'')+(x.cost!=null?'Dépensé : <b'+(x.budget!=null&&x.cost>x.budget?' class="over"':'')+'>'+fmtE(x.cost)+'</b>':'')+'</div>':'')
     +(x.note?'<label class="l">Notes</label><div class="dnote">'+esc(x.note)+'</div>':'')
     +'<label class="l">Publications</label><div class="links">'+postsOfIdea(x.id).map(function(p){var pl=platOf(p.platform);return'<button class="golink" style="text-align:left" onclick="openPost(\''+p.id+'\')"><span class="plat" style="background:'+pl.col+'">'+esc(pl.label)+'</span><span class="u" style="color:var(--ink)">'+esc(p.title)+'</span><span class="date">'+esc(pstOf(p.status).label)+'</span></button>';}).join('')
     +'<button class="btn small" style="align-self:flex-start" onclick="openPostEditor(null,{ideaIds:[\''+x.id+'\'],title:'+esc(JSON.stringify(x.title))+'})">+ Créer un post avec cette idée</button></div>'
@@ -624,7 +685,7 @@ function delIdea(){
 }
 var stripItems=[];
 function stripHtml(list){stripItems=list||[];if(!stripItems.length)return'';
-  return'<div class="strip">'+stripItems.map(function(m,i){return'<div class="si" onclick="openViewer('+i+')">'+imgTag(m)+'</div>';}).join('')+'</div>';}
+  return'<div class="strip">'+stripItems.map(function(m,i){return'<div class="si" onclick="openViewer('+i+')">'+imgTag(m)+(m.stage?'<span class="sbadge '+m.stage+'">'+stageLabel(m.stage)+'</span>':'')+'</div>';}).join('')+'</div>';}
 function openViewer(i){
   $('vs').innerHTML=stripItems.map(function(m){return m.type==='video'
     ?'<video data-vid="'+esc(m.id)+'" data-ext="'+esc(m.ext||'mp4')+'" controls playsinline preload="metadata"></video>'
@@ -761,6 +822,118 @@ function delPost(){
   var p=getPost(postId);if(!p||!confirm('Supprimer le post « '+p.title+' » ?'))return;
   for(var i=0;i<data.posts.length;i++)if(data.posts[i].id===p.id)data.posts[i]={id:p.id,deleted:true,updatedAt:Date.now()};
   closeSheets(true);commit();toast('Post supprimé');
+}
+
+/* ---------- Budget ---------- */
+function renderBudget(){
+  var act=ideas().filter(function(x){return x.status!=='abandon';}),rows=[],known={};
+  function line(name,items){var b=0,c=0,n=0;items.forEach(function(x){b+=+x.budget||0;c+=+x.cost||0;if(x.budget==null)n++;});return{name:name,b:b,c:c,missing:n,count:items.length};}
+  rooms().forEach(function(r){known[r.id]=1;var it=act.filter(function(x){return x.room===r.id;});if(it.length)rows.push(line(r.name,it));});
+  var orphan=act.filter(function(x){return!known[x.room];});if(orphan.length)rows.push(line('Sans pièce',orphan));
+  if(!rows.length){$('list').innerHTML='<div class="empty"><b>Pas encore de budget</b>Ajoute un budget prévu et le dépensé dans tes idées.</div>';return;}
+  var tb=0,tc=0,miss=0;rows.forEach(function(r){tb+=r.b;tc+=r.c;miss+=r.missing;});
+  $('list').innerHTML='<section class="group"><div class="sbig" style="margin-top:6px"><div><b>'+fmtE(tb)+'</b><span>Prévu</span></div><div><b'+(tc>tb&&tb?' class="over"':'')+'>'+fmtE(tc)+'</b><span>Dépensé</span></div><div><b'+(tb-tc<0?' class="over"':'')+'>'+fmtE(tb-tc)+'</b><span>Reste</span></div></div>'
+    +'<table class="btable"><tr><th>Pièce</th><th>Prévu</th><th>Dépensé</th></tr>'
+    +rows.map(function(r){var pct=r.b?Math.min(100,Math.round(r.c/r.b*100)):(r.c?100:0);
+      return'<tr><td>'+esc(r.name)+'</td><td>'+(r.b?fmtE(r.b):'—')+'</td><td'+(r.c>r.b&&r.b?' class="over"':'')+'>'+(r.c?fmtE(r.c):'—')+'</td></tr>'
+        +'<tr class="bar"><td colspan="3"><div class="pbar"><i class="'+(r.c>r.b&&r.b?'over':'')+'" style="width:'+pct+'%"></i></div></td></tr>';}).join('')
+    +'<tr class="tot"><td>Total</td><td>'+fmtE(tb)+'</td><td>'+fmtE(tc)+'</td></tr></table>'
+    +(miss?'<p class="hint" style="margin-top:12px">'+miss+' idée'+(miss>1?'s':'')+' sans budget prévu (les idées abandonnées ne comptent pas).</p>':'')+'</section>';
+}
+
+/* ---------- Avant / après ---------- */
+var rowStore=[];
+function openRow(r,i){stripItems=rowStore[r];openViewer(i);}
+function rowStrip(items){var r=rowStore.length;rowStore.push(items);
+  return'<div class="strip">'+items.map(function(m,i){return'<div class="si" onclick="event.stopPropagation();openRow('+r+','+i+')">'+imgTag(m)+'</div>';}).join('')+'</div>';}
+function renderStages(){
+  rowStore=[];var groups=[],known={};
+  function collect(rid){
+    var st={avant:[],pendant:[],apres:[]};
+    ideas().filter(function(x){return rid===null?!known[x.room]:x.room===rid;}).forEach(function(x){(x.photos||[]).forEach(function(m){if(m.stage)st[m.stage].push({m:m,d:x.createdAt||0});});});
+    journal().filter(function(e){return rid===null?!known[e.room]:e.room===rid;}).forEach(function(e){(e.photos||[]).forEach(function(m){st[m.stage||'pendant'].push({m:m,d:new Date((e.date||'')+'T12:00').getTime()||e.createdAt||0});});});
+    Object.keys(st).forEach(function(k){st[k]=st[k].sort(function(a,b){return a.d-b.d;}).map(function(o){return o.m;});});
+    return st;
+  }
+  rooms().forEach(function(r){known[r.id]=1;});
+  rooms().forEach(function(r){var st=collect(r.id);if(st.avant.length+st.pendant.length+st.apres.length)groups.push({name:r.name,st:st});});
+  var o=collect(null);if(o.avant.length+o.pendant.length+o.apres.length)groups.push({name:'Sans pièce',st:o});
+  if(!groups.length){$('list').innerHTML='<div class="empty"><b>Pas encore de photos d\'étape</b>Dans une idée, touche « étape ? » sous une photo pour la marquer Avant, Pendant ou Après. Les photos du journal comptent comme Pendant.</div>';return;}
+  $('list').innerHTML=groups.map(function(g,gi){
+    return'<section class="group" style="animation-delay:'+(gi*40)+'ms"><div class="gh"><h2>'+esc(g.name)+'</h2><span>'+(g.st.avant.length?'✓ avant':'— avant')+' · '+(g.st.apres.length?'✓ après':'— après')+'</span></div><div class="ruler" style="margin:6px 0 6px"></div>'
+      +STAGES.filter(function(s){return g.st[s[0]].length;}).map(function(s){return'<div class="srow"><h4>'+s[1]+' · '+g.st[s[0]].length+'</h4>'+rowStrip(g.st[s[0]])+'</div>';}).join('')+'</section>';
+  }).join('');
+  hydrate($('list'));
+}
+
+/* ---------- Journal de chantier ---------- */
+function journal(){return data.journal.filter(function(x){return!x.deleted;});}
+function getEntry(id){for(var i=0;i<data.journal.length;i++)if(data.journal[i].id===id)return data.journal[i];return null;}
+function bilanHtml(){
+  var b=(data.bilans||[]).filter(function(x){return!x.deleted&&x.text;}).sort(function(a,c){return(c.date||'').localeCompare(a.date||'');})[0];
+  if(!b)return'';
+  return'<details class="bilan"><summary><small>Bilan de la semaine · '+esc(fmtD(b.date))+'</small><h4>'+esc(b.title||'Le point de Claude')+'</h4><span class="more">Lire ▾</span></summary><div class="bt">'+esc(b.text)+'</div></details>';
+}
+function renderJournal(){
+  rowStore=[];var q=ui.q.trim().toLowerCase();
+  var list=journal().filter(function(e){
+    if(ui.fJ!=='all'&&e.room!==ui.fJ)return false;
+    return!q||[e.text,roomName(e.room)].join(' ').toLowerCase().indexOf(q)!==-1;
+  }).sort(function(a,b){return(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0);});
+  var top=ui.fJ==='all'&&!q?bilanHtml():'';
+  if(!list.length){
+    $('list').innerHTML=top+(journal().length?'<div class="empty"><b>Rien ici</b>Aucune entrée ne correspond.</div>'
+      :'<div class="empty"><b>Journal vide</b>Chaque jour de chantier : une photo, deux lignes. 20 secondes, et c\'est la matière de vos futurs posts.</div>');
+    return;
+  }
+  var h=top,month='';
+  list.forEach(function(e,i){
+    var d=new Date((e.date||today())+'T12:00'),m=d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+    if(m!==month){month=m;h+='<div class="jmonth">'+esc(m)+'</div><div class="ruler" style="margin:4px 0 8px"></div>';}
+    var idea=e.ideaId?getIdea(e.ideaId):null;
+    h+='<article class="jcard" style="animation-delay:'+Math.min(i,10)*30+'ms" onclick="openJournalEditor(\''+e.id+'\')"><div class="jd"><b style="color:var(--ink)">'+esc(fmtD(e.date))+'</b>'
+      +(e.room?'<span class="src">'+esc(roomName(e.room))+'</span>':'')+(idea&&!idea.deleted?'<span class="src">↳ '+esc(idea.title)+'</span>':'')+(e.by?'<span>· '+esc(e.by)+'</span>':'')+'</div>'
+      +(e.text?'<div class="jt">'+esc(e.text)+'</div>':'')
+      +((e.photos||[]).length?rowStrip(e.photos):'')+'</article>';
+  });
+  $('list').innerHTML=h;hydrate($('list'));
+}
+function openJournalEditor(id){
+  var e=id?getEntry(id):null;
+  draft=e?JSON.parse(JSON.stringify(e)):{id:uid(),date:today(),room:ui.fJ!=='all'?ui.fJ:'',text:'',photos:[],ideaId:''};
+  draft._type='journal';draft._isNew=!e;draftNew=[];
+  renderJournalEditor();showSheet('sheetEdit');
+}
+function renderJournalEditor(){
+  var d=draft;
+  var rs='<option value="">— Choisir —</option>'+rooms().map(function(r){return'<option value="'+esc(r.id)+'"'+(d.room===r.id?' selected':'')+'>'+esc(r.name)+'</option>';}).join('');
+  var ids=ideas().filter(function(x){return x.id===d.ideaId||(isActive(x)&&(!d.room||x.room===d.room));}).sort(sortIdeas);
+  $('sheetEdit').innerHTML='<div class="grab"></div><h3>'+(d._isNew?'Journal du jour':'Entrée du journal')+'</h3>'
+    +'<label class="l">Photos</label><div class="thumbs" id="eThumbs"></div>'
+    +'<label class="l">Qu\'est-ce qu\'on a fait ?</label><textarea class="in" id="jText" placeholder="Ex. Dépose de l\'ancien carrelage, découvert un parquet dessous…">'+esc(d.text)+'</textarea>'
+    +'<div class="row" style="gap:10px"><div style="flex:1"><label class="l">Date</label><input class="in" id="jDate" type="date" value="'+esc(d.date)+'"></div>'
+    +'<div style="flex:1.3"><label class="l">Pièce</label><select class="in" id="jRoom" onchange="syncJournalDraft();renderJournalEditor()">'+rs+'</select></div></div>'
+    +'<label class="l">Lié à une idée (facultatif)</label><select class="in" id="jIdea"><option value="">— Aucune —</option>'+ids.map(function(x){return'<option value="'+esc(x.id)+'"'+(d.ideaId===x.id?' selected':'')+'>'+esc(x.title)+'</option>';}).join('')+'</select>'
+    +'<div class="actions">'+(d._isNew?'<button class="btn" onclick="closeSheets()">Annuler</button>':'<button class="btn danger" onclick="delEntry()">Supprimer</button>')+'<button class="btn main" onclick="saveDraft()">Enregistrer</button></div>';
+  renderDraftMedia();
+}
+function syncJournalDraft(){if(!$('jText'))return;draft.text=$('jText').value;draft.date=$('jDate').value||today();draft.room=$('jRoom').value;draft.ideaId=$('jIdea').value;}
+function saveJournalDraft(){
+  syncJournalDraft();var d=draft;d.text=d.text.trim();
+  if(!d.text&&!d.photos.length){toast('Ajoute une photo ou quelques mots');return;}
+  var isNew=d._isNew;delete d._isNew;delete d._type;
+  var now=Date.now();d.updatedAt=now;
+  if(isNew){d.createdAt=now;d.by=cfg.name||'';data.journal.push(d);}
+  else{for(var i=0;i<data.journal.length;i++)if(data.journal[i].id===d.id)data.journal[i]=d;}
+  draftNew.forEach(function(path){if(pending.indexOf(path)===-1)pending.push(path);});savePend();
+  draft=null;draftNew=[];closeSheets(true);
+  if(ui.tab!=='journal')ui.tab='journal',saveUi();
+  commit();toast(isNew?'Ajouté au journal':'Enregistré');
+}
+function delEntry(){
+  var d=draft;if(!d||!confirm('Supprimer cette entrée du journal ?'))return;
+  for(var i=0;i<data.journal.length;i++)if(data.journal[i].id===d.id)data.journal[i]={id:d.id,deleted:true,updatedAt:Date.now()};
+  cancelDraft();closeSheets(true);commit();toast('Entrée supprimée');
 }
 
 /* ---------- Comptes suivis ---------- */

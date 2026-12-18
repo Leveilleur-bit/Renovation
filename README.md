@@ -24,7 +24,9 @@ Après modification de `index.html`, incrémenter `CACHE` dans `sw.js`.
 Fusion par élément : la version au `updatedAt` (ms) le plus récent gagne. Toute modification doit augmenter `updatedAt`. Une suppression = `{id, deleted:true, updatedAt}`.
 
 - `rooms[]` : `id, name, order, updatedAt, deleted?`
-- `ideas[]` : `id, title, note, room (id de pièce), status (idee|etudier|valide|encours|fait|abandon), priority (1|2|3), links[], photos[{id,w,h}], by, createdAt, updatedAt`
+- `ideas[]` : `id, title, note, room (id de pièce), status (idee|etudier|valide|encours|fait|abandon), priority (1|2|3), budget (€ prévu), cost (€ dépensé), links[], photos[], by, createdAt, updatedAt`
 - `posts[]` : `id, title, platform (instagram|tiktok|pinterest|youtube|autre), format, status (aidee|atourner|amonter|programme|publie), date (AAAA-MM-JJ), caption, ideaIds[], photos[{id,w,h}], url, stats{vues,likes,comms,partages,enreg,abos}, by, createdAt, updatedAt`
+- `journal[]` : `id, date (AAAA-MM-JJ), room, text, photos[], ideaId, by, createdAt, updatedAt`
+- `bilans[]` : `id, date, title, text, updatedAt` — bilan hebdomadaire écrit par Claude, affiché en haut du Journal
 - `follows[]` : `id, name, platform (… |site), url, rooms[], note, fav, lastSeen (AAAA-MM-JJ), by, createdAt, updatedAt`
-- Médias : photo `{id,w,h}` → `photos/<id>.jpg` ; vidéo `{id,type:'video',ext,size,poster,w,h}` → `videos/<id>.<ext>` (+ vignette `photos/<poster>.jpg`). Vidéos limitées à 40 Mo.
+- Médias : chaque média peut avoir `stage` (avant|pendant|apres). Photo `{id,w,h}` → `photos/<id>.jpg` ; vidéo `{id,type:'video',ext,size,poster,w,h}` → `videos/<id>.<ext>` (+ vignette `photos/<poster>.jpg`). Vidéos limitées à 40 Mo.
